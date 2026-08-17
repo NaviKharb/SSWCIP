@@ -1,0 +1,108 @@
+Operating System: Ubuntu 14.04 LTS (32-bit)
+
+
+Chronos Multicore
+
+The chronos-multi-core directory contains the Multicore WCET (Worst-Case Execution Time) analyzers (IP, WCIP, CCN and SAWCIP):
+
+These analyzers target the SimpleScalar PISA architecture.
+
+The source code for the WCET analyzer is located in:
+
+Multi-CoreChronos/chronos-multi-core/est
+
+
+2. Download, Extract, Compile, and Install
+
+Download the package:
+
+Multi-CoreChronos.tgz
+
+Extract the package into a directory of your choice. Let this directory be represented by:
+
+$IDIR
+
+Run:
+
+tar -xzvf Multi-CoreChronos.tgz
+
+3. Build the WCET Analyzer
+
+Navigate to the chronos-multi-core directory:
+
+cd Multi-CoreChronos/chronos-multi-core
+
+Run the following command to generate the required build configuration:
+
+./autotools.sh
+Note
+
+The autotools.sh script may require additional software packages, such as automake, to be installed on the system.
+
+If an error occurs while running the command, install the required dependencies and then run:
+
+./autotools.sh
+
+again.
+
+4. Configure the Build Environment
+
+Run the following command:
+
+./configure --with-lp-solve=<FULL_PATH_TO_LP_SOLVE_DIRECTORY>
+
+The ./configure command sets up the required build environment and generates the appropriate Makefile.
+
+The command requires the full path to the lp_solve directory.
+
+For example, if the package was extracted into:
+
+$IDIR
+
+run:
+
+./configure --with-lp-solve=$IDIR/lp_solve
+
+If the path is correct and all required dependencies are installed, the configuration process should complete successfully.
+
+
+5. Compile the WCET Analyzer
+
+After successfully running the configure command, compile the analyzer using:
+
+make
+
+If the compilation completes successfully, a binary named:
+
+est
+
+will be generated in:
+
+chronos-multi-core/est
+
+The est executable is the Multicore WCET Analyzer.
+
+6. Running the WCET Analyzer
+
+From the chronos-multi-core directory, the Multicore Chronos analyzer can be executed using the following command:
+
+./est/est -config /Multi-CoreChronos/sudiptac-multi-core-chronos-59ac6dedee45/chronos-multi-core-final/processor_config/exp_cache_sens_L2/processor_l5.opt /Multi-CoreChronos/sudiptac-multi-core-chronos-59ac6dedee45/chronos-multi-core-final/task_config/exp_cache_sens_L2/tgraph_mrtc_est_19 \
+> /Multi-CoreChronos/output.txt
+
+The command performs the following operations:
+
+Executes the est WCET analyzer.
+
+Loads the processor configuration file:
+
+processor_l5.opt
+
+Loads the task configuration:
+
+tgraph_mrtc_est_19
+
+Redirects the analyzer output to: /Multi-CoreChronos/output.txt
+
+The resulting WCET analysis output can therefore be found in:
+
+/Multi-CoreChronos/output.txt

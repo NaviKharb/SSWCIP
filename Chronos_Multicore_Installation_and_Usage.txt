@@ -3,7 +3,7 @@ Operating System: Ubuntu 14.04 LTS (32-bit)
 
 Chronos Multicore
 
-The chronos-multi-core directory contains the Multicore WCET (Worst-Case Execution Time) analyzers (IP, WCIP, CCN and SAWCIP):
+The chronos-multi-core directory contains the Multicore WCET (Worst-Case Execution Time) analyzers (IP, WCIP, CCN and SSWCIP):
 
 These analyzers target the SimpleScalar PISA architecture.
 
